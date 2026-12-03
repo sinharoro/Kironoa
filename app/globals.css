@@ -395,6 +395,24 @@ input, textarea {
   }
 }
 
+.site-nav {
+  position: fixed;
+  bottom: clamp(0.5rem, 2vw, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--nav-gap);
+  padding: clamp(0.3rem, 1vw, 0.5rem);
+  background: rgba(8, 12, 11, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 2rem);
+}
+
 .nav-list {
   display: contents;
   list-style: none;
@@ -404,6 +422,24 @@ input, textarea {
 
 .nav-list > li {
   list-style: none;
+}
+
+.nav-link {
+  padding: var(--nav-btn-py) var(--nav-btn-px);
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--nav-font-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 .dropdown {

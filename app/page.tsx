@@ -830,16 +830,6 @@ function PageTransition({ children }: { children: React.ReactNode }) {
   )
 }
 
-const navItems = [
-  { label: 'Home', id: 'home' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'About', id: 'about' },
-  { label: 'Contact', id: 'contact' },
-
-]
-
 const FloatingClock = memo(function FloatingClock({ theme }: { theme: string }) {
   const [time, setTime] = useState({ time: '', date: '' })
 
@@ -943,127 +933,6 @@ const FloatingClock = memo(function FloatingClock({ theme }: { theme: string }) 
     </motion.div>
   )
 })
-
-function FloatingNav() {
-  const [connectOpen, setConnectOpen] = useState(false)
-  const dropdownRef = useRef<HTMLLIElement>(null)
-
-  useEffect(() => {
-    if (!connectOpen) return
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setConnectOpen(false)
-      }
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setConnectOpen(false)
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [connectOpen])
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  return (
-    <nav style={{
-      position: 'fixed',
-      bottom: 'clamp(0.5rem, 2vw, 2rem)',
-      left: '50%',
-      transform: 'translateX(-50%)',
-      display: 'flex',
-      gap: 'var(--nav-gap)',
-      padding: 'clamp(0.3rem, 1vw, 0.5rem)',
-      background: 'rgba(8, 12, 11, 0.6)',
-      border: '1px solid var(--color-border)',
-      borderRadius: '50px',
-      backdropFilter: 'blur(10px)',
-      zIndex: 100,
-      opacity: 1,
-      transition: 'opacity 0.3s ease',
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      maxWidth: 'calc(100vw - 2rem)',
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.opacity = '1'
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.opacity = '1'
-    }}
-    >
-      <ul className="nav-list">
-        {navItems.map((item) => (
-          <li key={item.id}>
-            <button
-              onClick={() => scrollToSection(item.id)}
-              style={{
-                padding: 'var(--nav-btn-py) var(--nav-btn-px)',
-                borderRadius: '50px',
-                border: 'none',
-                background: 'transparent',
-                color: 'rgba(255, 255, 255, 0.75)',
-                fontSize: 'var(--nav-font-size)',
-                fontWeight: 500,
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                opacity: 1,
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'var(--color-accent)'
-                e.currentTarget.style.color = 'var(--color-bg)'
-                e.currentTarget.style.opacity = '1'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent'
-                e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)'
-                e.currentTarget.style.opacity = '1'
-              }}
-            >
-              {item.label}
-            </button>
-          </li>
-        ))}
-        <li className="dropdown" ref={dropdownRef}>
-          <button
-            id="dropdownBtn"
-            type="button"
-            aria-haspopup="true"
-            aria-expanded={connectOpen}
-            onClick={() => setConnectOpen((open) => !open)}
-          >
-            Connect <span className="dropdown-arrow" aria-hidden="true">▼</span>
-          </button>
-          <ul id="dropdownMenu" className={`dropdown-menu${connectOpen ? ' show' : ''}`} role="menu">
-            <li role="none">
-              <a role="menuitem" href="https://www.facebook.com/SinhaRoro" target="_blank" rel="noopener noreferrer" onClick={() => setConnectOpen(false)}>Facebook</a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="https://www.instagram.com/sinharoro/" target="_blank" rel="noopener noreferrer" onClick={() => setConnectOpen(false)}>Instagram</a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="mailto:kirigayaroro@gmail.com" onClick={() => setConnectOpen(false)}>Email</a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="https://github.com/sinharoro/Kironoa" target="_blank" rel="noopener noreferrer" onClick={() => setConnectOpen(false)}>GitHub</a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  )
-}
 
 const ThemeToggle = memo(function ThemeToggle({ theme }: { theme: string }) {
   const [bgIndex, setBgIndex] = useState(0)
@@ -1173,7 +1042,6 @@ export default function Home() {
       <PageTransition>
         <FloatingClock theme={theme} />
         <GameController />
-        <FloatingNav />
         <ThemeToggle theme={theme} />
         <CustomCursor />
         <HeroSection theme={theme} toggleTheme={toggleTheme} />
